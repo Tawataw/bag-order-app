@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUSC Customized College Bag Order</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --emerald: #10b981;
+            --dark-grey: #1f2937;
+            --darker-grey: #111827;
+            --black: #030712;
+            --light-green: #22c55e;
+            --text-color: #f3f4f6;
+        }
+
+        body {
+            background-color: var(--darker-grey);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-image: linear-gradient(to bottom right, var(--black), var(--dark-grey));
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--emerald);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, var(--dark-grey), var(--darker-grey));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--emerald);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .logo i {
+            font-size: 50px;
+            color: var(--emerald);
+        }
+
+        .welcome-box {
+            background-color: var(--dark-grey);
+            border: 2px solid var(--emerald);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+            animation: slideUp 1s ease-out;
+        }
+
+        .welcome-box h2 {
+            color: var(--emerald);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .welcome-content {
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .welcome-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .welcome-content li {
+            margin-bottom: 8px;
+        }
+
+        .confirmation-box {
+            background-color: var(--emerald);
+            color: var(--black);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-yes {
+            background-color: var(--emerald);
+            color: var(--black);
+        }
+
+        .btn-no {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .form-container {
+            background-color: var(--dark-grey);
+            border: 2px solid var(--emerald);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            display: none;
+            animation: slideUp 1s ease-out;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--emerald);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+            background-color: var(--darker-grey);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--emerald);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .message {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success {
+            background-color: var(--emerald);
+            color: var(--black);
+        }
+
+        .error {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+            }
+            
+            .welcome-box {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1>EUSC CUSTOMIZED COLLEGE BAG</h1>
+        </header>
+
+        <div class="welcome-box">
+            <h2>🎓 Welcome to EUSC Bag Ordering Form!</h2>
+            <div class="welcome-content">
+                <p>আমরা আপনাদের জন্য নিয়ে এসেছি উচ্চমানের ও টেকসই কলেজ ব্যাগ, যা প্রতিদিনের ব্যবহার উপযোগী ও স্টাইলিশ।</p>
+                <p>📝 দয়া করে নিচের ফর্মটি সঠিক তথ্য দিয়ে পূরণ করুন। আপনার প্রদত্ত তথ্য আমাদের database এ সংরক্ষিত হবে এবং order process করার জন্য ব্যবহার করা হবে।</p>
+                
+                <p>📞 Contact Information:</p>
+                <ul>
+                    <li>☎ Phone/WhatsApp: +8801872229301 / +880 1716-181468</li>
+                </ul>
+                
+                <p>⚠️ Conditions / Terms:</p>
+                <p>যদি তুমি নিশ্চিত না হও যে ব্যাগ কিনবে কি না, তাহলে এখনই এই ফর্ম পূরণ করবে না ! যদি নিশ্চিত না হও, তাহলে আপাতত তোমার তথ্য অ্যাডমিনদের কাছে অফলাইনে অস্থায়ী তালিকায় জমা দাও। একবার নিশ্চিত হলে তখন অনলাইনে এই ফর্ম পূরণ করবে।</p>
+                <p>সঠিক নাম, ক্লাস এবং যোগাযোগের তথ্য দিন।</p>
+                <p>প্রতিটি order এর সাথে নির্দিষ্ট পরিমাণ advance payment দিতে হবে।</p>
+                <p>Order confirm হওয়ার পর cancel করা যাবে না।</p>
+                <p>Delivery সময় ও payment status সম্পর্কে Whatsapp Group এর মাধ্যমে জানানো হবে।</p>
+                <p>যেকোনো প্রশ্নে আমাদের সাথে সরাসরি যোগাযোগ করুন।</p>
+                <p>✅ Form পূরণের পর আপনার email এবং আমাদের admin email এ একটি confirmation message যাবে।</p>
+            </div>
+        </div>
+
+        <div class="confirmation-box">
+            Are you sure to buy bags?
+        </div>
+
+        <div class="options">
+            <button class="btn btn-yes" id="btnYes">
+                <i class="fas fa-check-circle"></i> Yes
+            </button>
+            <button class="btn btn-no" id="btnNo">
+                <i class="fas fa-times-circle"></i> No
+            </button>
+        </div>
+
+        <div class="form-container" id="orderForm">
+            <h2 class="form-title">Order Form</h2>
+            <form id="bagOrderForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Class:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="class" value="11" required> 11
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="class" value="12"> 12
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="section">Section:</label>
+                    <select id="section" name="section" required>
+                        <option value="">Select Section</option>
+                        <option value="Cosmos">Cosmos</option>
+                        <option value="Meson">Meson</option>
+                        <option value="Plasma">Plasma</option>
+                        <option value="Delta">Delta</option>
+                        <option value="Daisy">Daisy</option>
+                        <option value="Apollo">Apollo</option>
+                        <option value="Pluto">Pluto</option>
+                        <option value="Positron">Positron</option>
+                        <option value="Sigma">Sigma</option>
+                        <option value="1st year commerce">1st year commerce</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="roll">Roll (100-600):</label>
+                    <input type="number" id="roll" name="roll" min="100" max="600" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Contact Number with WhatsApp (11 digits):</label>
+                    <input type="tel" id="contact" name="contact" pattern="[0-9]{11}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bagType">Which bag you want?</label>
+                    <select id="bagType" name="bagType" required>
+                        <option value="">Select Bag Type</option>
+                        <option value="Side bag">Side bag</option>
+                        <option value="Normal college bag">Normal college bag</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="paymentMethod" value="Online" required> Online
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="paymentMethod" value="Offline"> Offline
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="onlinePayment">
+                    <label for="bkashScreenshot">Bkash copy ss (JPG, JPEG, PNG):</label>
+                    <input type="file" id="bkashScreenshot" name="bkashScreenshot" accept=".jpg,.jpeg,.png">
+                </div>
+
+                <div class="form-group" id="onlinePaymentDigits">
+                    <label for="bkashDigits">Last 4 digits of your bkash number:</label>
+                    <input type="number" id="bkashDigits" name="bkashDigits" min="1000" max="9999">
+                </div>
+
+                <div class="form-group" id="offlinePayment">
+                    <label for="serialNumber">Serial number (if paying offline):</label>
+                    <input type="number" id="serialNumber" name="serialNumber">
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentDate">Payment date (DD/MM/YYYY):</label>
+                    <input type="date" id="paymentDate" name="paymentDate" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Order
+                </button>
+            </form>
+        </div>
+
+        <div class="message success" id="successMessage">
+            <i class="fas fa-check-circle"></i> Thank you for ordering from us!
+        </div>
+
+        <div class="message error" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i> Any time you can change your decision
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 EUSC Bag Ordering System | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+            const orderForm = document.getElementById('orderForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const bagOrderForm = document.getElementById('bagOrderForm');
+            const onlinePayment = document.getElementById('onlinePayment');
+            const onlinePaymentDigits = document.getElementById('onlinePaymentDigits');
+            const offlinePayment = document.getElementById('offlinePayment');
+            
+            // Initially hide payment details
+            onlinePayment.style.display = 'none';
+            onlinePaymentDigits.style.display = 'none';
+            offlinePayment.style.display = 'none';
+            
+            // Show form when Yes is clicked
+            btnYes.addEventListener('click', function() {
+                orderForm.style.display = 'block';
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                // Scroll to form
+                orderForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Show message when No is clicked
+            btnNo.addEventListener('click', function() {
+                orderForm.style.display = 'none';
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'block';
+            });
+            
+            // Toggle payment details based on payment method
+            const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', function() {
+                    if (this.value === 'Online') {
+                        onlinePayment.style.display = 'block';
+                        onlinePaymentDigits.style.display = 'block';
+                        offlinePayment.style.display = 'none';
+                    } else {
+                        onlinePayment.style.display = 'none';
+                        onlinePaymentDigits.style.display = 'none';
+                        offlinePayment.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Form submission
+            bagOrderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                const email = document.getElementById('email').value;
+                const roll = document.getElementById('roll').value;
+                const contact = document.getElementById('contact').value;
+                
+                // Check if email, roll and contact are unique (simulated)
+                if (isEmailUsed(email)) {
+                    alert('This email has already been used for an order. Please use a different email.');
+                    return;
+                }
+                
+                if (isRollUsed(roll)) {
+                    alert('This roll number has already been used for an order.');
+                    return;
+                }
+                
+                if (isContactUsed(contact)) {
+                    alert('This contact number has already been used for an order.');
+                    return;
+                }
+                
+                // If validation passes
+                orderForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Save to "database" (localStorage in this example)
+                saveToDatabase();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Simulated database functions
+            function isEmailUsed(email) {
+                const orders = JSON.parse(localStorage.getItem('bagOrders') || '[]');
+                return orders.some(order => order.email === email);
+            }
+            
+            function isRollUsed(roll) {
+                const orders = JSON.parse(localStorage.getItem('bagOrders') || '[]');
+                return orders.some(order => order.roll === roll);
+            }
+            
+            function isContactUsed(contact) {
+                const orders = JSON.parse(localStorage.getItem('bagOrders') || '[]');
+                return orders.some(order => order.contact === contact);
+            }
+            
+            function saveToDatabase() {
+                const formData = new FormData(bagOrderForm);
+                const order = {
+                    email: formData.get('email'),
+                    name: formData.get('name'),
+                    class: formData.get('class'),
+                    section: formData.get('section'),
+                    roll: formData.get('roll'),
+                    contact: formData.get('contact'),
+                    bagType: formData.get('bagType'),
+                    paymentMethod: formData.get('paymentMethod'),
+                    bkashDigits: formData.get('bkashDigits'),
+                    serialNumber: formData.get('serialNumber'),
+                    paymentDate: formData.get('paymentDate'),
+                    orderDate: new Date().toISOString()
+                };
+                
+                const orders = JSON.parse(localStorage.getItem('bagOrders') || '[]');
+                orders.push(order);
+                localStorage.setItem('bagOrders', JSON.stringify(orders));
+            }
+        });
+    </script>
+</body>
+</html>
